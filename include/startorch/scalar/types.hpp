@@ -22,38 +22,26 @@ using Int16 = std::int16_t;
 using Int32 = std::int32_t;
 using Int64 = std::int64_t;
 
-#if defined(__STDCPP_FLOAT16_T__)
+#if defined(__STDCPP_FLOAT16_T__) && defined(__STDCPP_FLOAT128_T__)
 using Float16 = std::float16_t;
-#endif
-
-#if defined(__STDCPP_FLOAT32_T__)
-using Float32 = std::float32_t;
-#else
-using Float32 = float;
-#endif
-
-#if defined(__STDCPP_FLOAT64_T__)
-using Float64 = std::float64_t;
-#else
-using Float64 = double;
-#endif
-
-#if defined(__STDCPP_FLOAT128_T__)
 using Float128 = std::float128_t;
 #endif
 
+#if defined(__STDCPP_FLOAT32_T__) && defined(__STDCPP_FLOAT64_T__)
+using Float32 = std::float32_t;
+using Float64 = std::float64_t;
+#else
+using Float32 = float;
+using Float64 = double;
+#endif
+
 using CPPType =
-    std::variant<std::monostate, UnsignedInt8, UnsignedInt16, UnsignedInt32,
+    std::variant<Undefined, UnsignedInt8, UnsignedInt16, UnsignedInt32,
                  UnsignedInt64, Int8, Int16, Int32, Int64,
-#if defined(__STDCPP_FLOAT16_T__)
-                 Float16,
+#if defined(__STDCPP_FLOAT16_T__) && defined(__STDCPP_FLOAT128_T__)
+                 Float16, Float128,
 #endif
-                 Float32, Float64
-#if defined(__STDCPP_FLOAT128_T__)
-                 ,
-                 Float128
-#endif
-                 >;
+                 Float32, Float64>;
 
 enum class ScalarType : std::uint8_t {
   kUndefined = 0,
@@ -71,8 +59,10 @@ enum class ScalarType : std::uint8_t {
 #if defined(__STDCPP_FLOAT16_T__)
   kFloat16,
 #endif
+
   kFloat32,
   kFloat64,
+
 #if defined(__STDCPP_FLOAT128_T__)
   kFloat128,
 #endif
