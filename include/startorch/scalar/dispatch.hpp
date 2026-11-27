@@ -26,6 +26,8 @@ decltype(auto) DispatchScalarType(ScalarType scalar_type, Fn&& fn) {
     default:
       break;
   }
+
+  std::unreachable();
 }
 
 }  // namespace startorch
