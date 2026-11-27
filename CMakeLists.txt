@@ -35,7 +35,8 @@ target_sources(
   startorch
 
   PRIVATE
-    src/startorch/common/literal.cpp
+    src/startorch/common/literals.cpp
+    src/startorch/common/utilities.cpp
 )
 
 target_include_directories(
@@ -72,7 +73,7 @@ if(BUILD_EXAMPLES)
   add_executable(
     startorch_example
 
-    example/example.cpp
+    examples/example.cpp
   )
 
   target_link_libraries(startorch_example PRIVATE startorch::startorch)
@@ -95,7 +96,7 @@ if(BUILD_TESTS)
   add_executable(
     startorch_test
 
-    test/test.cpp
+    tests/test.cpp
   )
 
   target_link_libraries(
