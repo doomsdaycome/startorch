@@ -26,7 +26,6 @@ using Int64 = std::int64_t;
 using Float16 = std::float16_t;
 using Float128 = std::float128_t;
 #endif
-
 #if defined(__STDCPP_FLOAT32_T__) && defined(__STDCPP_FLOAT64_T__)
 using Float32 = std::float32_t;
 using Float64 = std::float64_t;
@@ -38,20 +37,16 @@ using Float64 = double;
 using CPPType =
     std::variant<Undefined, UnsignedInt8, UnsignedInt16, UnsignedInt32,
                  UnsignedInt64, Int8, Int16, Int32, Int64
-
 #if defined(__STDCPP_FLOAT16_T__)
                  ,
                  Float16
 #endif
-
                  ,
                  Float32, Float64
-
 #if defined(__STDCPP_FLOAT128_T__)
                  ,
                  Float128
 #endif
-
                  >;
 
 enum class ScalarType : UnsignedInt8 {
@@ -70,10 +65,8 @@ enum class ScalarType : UnsignedInt8 {
 #if defined(__STDCPP_FLOAT16_T__)
   kFloat16,
 #endif
-
   kFloat32,
   kFloat64,
-
 #if defined(__STDCPP_FLOAT128_T__)
   kFloat128,
 #endif
