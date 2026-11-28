@@ -5,18 +5,20 @@ usage() {
   cat <<'EOF'
 Usage: build.sh [options]
 
+Configures and builds the startorch project using CMake.
+
 Options:
   -o, --output DIR    Build directory (default: build)
   -t, --test          Build tests
   -e, --example       Build examples
-  -c, --cuda-toolkit  Enable CUDA toolkit
   -s, --shared        Build shared libraries (default: static)
       --static        Build static libraries
-      --std VER       C++ standard: 17 or 23 (default: 17)
+      --cuda-toolkit  Enable CUDA toolkit
+      --cxx-23        Enable C++23 support (default: C++17)
       --debug         Debug build (default: Release)
   -h, --help          Show this help
 
-Short flags can be combined: -tec
+Short flags can be combined: -tes
 EOF
 }
 
@@ -42,17 +44,6 @@ parse_args() {
 
     --output=*)
       BUILD_DIR="${1#*=}"
-      shift
-      ;;
-
-    --std)
-      (($# >= 2)) || die "Missing value for $1"
-      CXX_STANDARD="$2"
-      shift 2
-      ;;
-
-    --std=*)
-      CXX_STANDARD="${1#*=}"
       shift
       ;;
 
@@ -86,16 +77,20 @@ parse_args() {
       shift
       ;;
 
-    -[tecs]*)
+    --cxx-23)
+      ENABLE_CXX_23="ON"
+      shift
+      ;;
+
+    -[tes]*)
       flags="${1#-}"
 
-      [[ "$flags" =~ ^[tecs]+$ ]] || die "Unknown option: $1"
+      [[ "$flags" =~ ^[tes]+$ ]] || die "Unknown option: $1"
 
       for ((i = 0; i < ${#flags}; i++)); do
         case "${flags:i:1}" in
         t) BUILD_TESTS="ON" ;;
         e) BUILD_EXAMPLES="ON" ;;
-        c) ENABLE_CUDA_TOOLKIT="ON" ;;
         s) BUILD_SHARED_LIBS="ON" ;;
         esac
       done
@@ -112,23 +107,18 @@ parse_args() {
 
 validate_config() {
   [[ -n "$BUILD_DIR" ]] || die "Output directory is empty"
-
-  case "$CXX_STANDARD" in
-  17 | 23) ;;
-  *) die "Unsupported C++ standard: $CXX_STANDARD (use 17 or 23)" ;;
-  esac
 }
 
 configure_build() {
   cmake -S "$SOURCE_DIR" -B "$BUILD_DIR" \
     -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
-    -DCMAKE_CXX_STANDARD="$CXX_STANDARD" \
     -DCMAKE_CXX_STANDARD_REQUIRED=ON \
     -DCMAKE_BUILD_TYPE="$BUILD_TYPE" \
     -DBUILD_SHARED_LIBS="$BUILD_SHARED_LIBS" \
     -DBUILD_TESTS="$BUILD_TESTS" \
     -DBUILD_EXAMPLES="$BUILD_EXAMPLES" \
-    -DENABLE_CUDA_TOOLKIT="$ENABLE_CUDA_TOOLKIT"
+    -DENABLE_CUDA_TOOLKIT="$ENABLE_CUDA_TOOLKIT" \
+    -DENABLE_CXX_23="$ENABLE_CXX_23"
 }
 
 build_project() {
@@ -148,7 +138,7 @@ BUILD_SHARED_LIBS="OFF"
 BUILD_TESTS="OFF"
 BUILD_EXAMPLES="OFF"
 ENABLE_CUDA_TOOLKIT="OFF"
-CXX_STANDARD="17"
+ENABLE_CXX_23="OFF"
 
 # Build flow
 parse_args "$@"
