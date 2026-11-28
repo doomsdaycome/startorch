@@ -27,7 +27,7 @@ decltype(auto) DispatchScalarType(ScalarType scalar_type, Fn&& fn) {
       break;
   }
 
-  std::unreachable();
+  return std::forward<Fn>(fn).template operator()<Undefined>();
 }
 
 }  // namespace startorch

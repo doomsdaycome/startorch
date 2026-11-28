@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <variant>
 
-#if __cplusplus >= 202302L
+#if __has_include(<stdfloat>)
 #include <stdfloat>
 #endif
 
@@ -37,13 +37,24 @@ using Float64 = double;
 
 using CPPType =
     std::variant<Undefined, UnsignedInt8, UnsignedInt16, UnsignedInt32,
-                 UnsignedInt64, Int8, Int16, Int32, Int64,
-#if defined(__STDCPP_FLOAT16_T__) && defined(__STDCPP_FLOAT128_T__)
-                 Float16, Float128,
-#endif
-                 Float32, Float64>;
+                 UnsignedInt64, Int8, Int16, Int32, Int64
 
-enum class ScalarType : std::uint8_t {
+#if defined(__STDCPP_FLOAT16_T__)
+                 ,
+                 Float16
+#endif
+
+                 ,
+                 Float32, Float64
+
+#if defined(__STDCPP_FLOAT128_T__)
+                 ,
+                 Float128
+#endif
+
+                 >;
+
+enum class ScalarType : UnsignedInt8 {
   kUndefined = 0,
 
   kUnsignedInt8,
