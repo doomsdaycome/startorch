@@ -1,9 +1,7 @@
 #include <iostream>
 
-using namespace std;
-
 int main(int argc, char* argv[]) {
-  cout << "Sigillum Dei Aemeth" << endl;
+  std::cout << "Sigillum Dei Aemeth" << std::endl;
 
   return 0;
 }
