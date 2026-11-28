@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.23)
 option(BUILD_SHARED_LIBS "Build startorch as a shared library" ON)
 option(BUILD_TESTS "Build startorch unit tests" ON)
 option(BUILD_EXAMPLES "Build startorch example binaries" ON)
+option(ENABLE_CXX_23 "Enable C++23 support for startorch" ON)
 option(ENABLE_CUDA_TOOLKIT "Enable CUDA support for startorch" ON)
 
 if(ENABLE_CUDA_TOOLKIT)
@@ -14,7 +15,12 @@ else()
   project(startorch VERSION 0.1.0 LANGUAGES CXX)
 endif()
 
-set(CMAKE_CXX_STANDARD 23)
+if(ENABLE_CXX_23)
+  set(CMAKE_CXX_STANDARD 23)
+else()
+  set(CMAKE_CXX_STANDARD 17)
+endif()
+
 set(CMAKE_CXX_STANDARD_REQUIRED YES)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -37,6 +43,8 @@ target_sources(
   PRIVATE
     src/startorch/common/literals.cpp
     src/startorch/common/utilities.cpp
+    src/startorch/memory/allocator.cpp
+    src/startorch/memory/buffer.cpp
 )
 
 target_include_directories(
@@ -48,6 +56,12 @@ target_include_directories(
 
   PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
+
+if(ENABLE_CXX_23)
+  target_compile_definitions(startorch PUBLIC STARTORCH_ENABLE_CXX_23=1)
+else()
+  target_compile_definitions(startorch PUBLIC STARTORCH_ENABLE_CXX_23=0)
+endif()
 
 if(ENABLE_CUDA_TOOLKIT)
   target_compile_definitions(startorch PUBLIC STARTORCH_ENABLE_CUDA_TOOLKIT=1)
@@ -97,6 +111,7 @@ if(BUILD_TESTS)
     startorch_test
 
     tests/test.cpp
+    tests/test_memory.cpp
   )
 
   target_link_libraries(
