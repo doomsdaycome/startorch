@@ -11,7 +11,7 @@ class Allocator {
   Allocator();
   Allocator(Allocator&& other) noexcept = delete;
   Allocator(const Allocator& other) = delete;
-  Allocator(UnsignedInt64 bytes, MallocType type);
+  Allocator(UnsignedInt64 bytes, MemoryType memory_type);
 
   ~Allocator();
 
@@ -24,7 +24,7 @@ class Allocator {
   const Buffer& GetBuffer() const;
   UnsignedInt64 GetOffset() const;
   UnsignedInt64 GetAlignedSize() const;
-  MallocType GetType() const;
+  MemoryType GetMemoryType() const;
 
   bool IsUndefined() const;
 

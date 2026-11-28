@@ -7,7 +7,7 @@ namespace startorch {
 
 using Data = void*;
 
-enum class MallocType : UnsignedInt8 {
+enum class MemoryType : UnsignedInt8 {
   kUndefined = 0,
 
   kHost,

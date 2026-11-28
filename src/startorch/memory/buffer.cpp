@@ -11,24 +11,24 @@
 namespace startorch {
 
 Buffer::Buffer()
-    : data_(nullptr), bytes_(0), malloc_type_(MallocType::kUndefined) {}
+    : data_(nullptr), bytes_(0), memory_type_(MemoryType::kUndefined) {}
 
-Buffer::Buffer(Data data, UnsignedInt64 bytes, MallocType malloc_type)
+Buffer::Buffer(Data data, UnsignedInt64 bytes, MemoryType memory_type)
     : Buffer() {
-  if (data == nullptr || bytes == 0 || malloc_type == MallocType::kUndefined ||
-      malloc_type == MallocType::kOptionCount) {
+  if (data == nullptr || bytes == 0 || memory_type == MemoryType::kUndefined ||
+      memory_type == MemoryType::kOptionCount) {
     return;
   }
 
   data_ = data;
   bytes_ = bytes;
-  malloc_type_ = malloc_type;
+  memory_type_ = memory_type;
 }
 
 Buffer::operator bool() const {
   return data_ != nullptr && bytes_ != 0 &&
-         malloc_type_ != MallocType::kUndefined &&
-         malloc_type_ != MallocType::kOptionCount;
+         memory_type_ != MemoryType::kUndefined &&
+         memory_type_ != MemoryType::kOptionCount;
 }
 
 template <typename C>
@@ -46,7 +46,7 @@ STARTORCH_FORALL_CPP_TYPE(STARTORCH_DEF_BUFFER_GET_DATA)
 void* Buffer::GetData() { return data_; }
 const Data Buffer::GetData() const { return data_; }
 std::uint64_t Buffer::GetBytes() const { return bytes_; }
-MallocType Buffer::GetMallocType() const { return malloc_type_; }
+MemoryType Buffer::GetMemoryType() const { return memory_type_; }
 bool Buffer::IsUndefined() const { return !(*this); }
 
 Buffer& Buffer::GetUndefined() {

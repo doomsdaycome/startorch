@@ -16,32 +16,33 @@ namespace startorch {
 Allocator::Allocator()
     : buffer_(Buffer::GetUndefined()), offset_(0), aligned_size_(0) {}
 
-Allocator::Allocator(UnsignedInt64 bytes, MallocType type) : Allocator() {
-  if (bytes == 0 || type == MallocType::kUndefined ||
-      type == MallocType::kOptionCount) {
+Allocator::Allocator(UnsignedInt64 bytes, MemoryType memory_type)
+    : Allocator() {
+  if (bytes == 0 || memory_type == MemoryType::kUndefined ||
+      memory_type == MemoryType::kOptionCount) {
     return;
   }
 
   Data data = nullptr;
 
-  switch (type) {
-    case MallocType::kHost:
+  switch (memory_type) {
+    case MemoryType::kHost:
       data = static_cast<Data>(new (std::nothrow) UnsignedInt8[bytes]);
       aligned_size_ = 64;
       break;
 
 #if STARTORCH_ENABLE_CUDA_TOOLKIT
-    case MallocType::kDevice:
+    case MemoryType::kDevice:
       if (cudaMalloc(&data, bytes) != cudaSuccess) data = nullptr;
       aligned_size_ = 256;
       break;
 
-    case MallocType::kPinned:
+    case MemoryType::kPinned:
       if (cudaMallocHost(&data, bytes) != cudaSuccess) data = nullptr;
       aligned_size_ = 4096;
       break;
 
-    case MallocType::kUnified:
+    case MemoryType::kUnified:
       if (cudaMallocManaged(&data, bytes) != cudaSuccess) data = nullptr;
       aligned_size_ = 256;
       break;
@@ -57,7 +58,7 @@ Allocator::Allocator(UnsignedInt64 bytes, MallocType type) : Allocator() {
     return;
   }
 
-  buffer_ = Buffer(data, bytes, type);
+  buffer_ = Buffer(data, bytes, memory_type);
 }
 
 Allocator::~Allocator() {
@@ -67,18 +68,18 @@ Allocator::~Allocator() {
 
   Data data = buffer_.GetData();
 
-  switch (buffer_.GetMallocType()) {
-    case MallocType::kHost:
+  switch (buffer_.GetMemoryType()) {
+    case MemoryType::kHost:
       delete[] static_cast<UnsignedInt8*>(data);
       break;
 
 #if STARTORCH_ENABLE_CUDA_TOOLKIT
-    case MallocType::kPinned:
+    case MemoryType::kPinned:
       cudaFreeHost(data);
       break;
 
-    case MallocType::kDevice:
-    case MallocType::kUnified:
+    case MemoryType::kDevice:
+    case MemoryType::kUnified:
       cudaFree(data);
       break;
 #endif
@@ -96,7 +97,7 @@ Buffer& Allocator::GetBuffer() { return buffer_; }
 const Buffer& Allocator::GetBuffer() const { return buffer_; }
 std::uint64_t Allocator::GetOffset() const { return offset_; }
 std::uint64_t Allocator::GetAlignedSize() const { return aligned_size_; }
-MallocType Allocator::GetType() const { return buffer_.GetMallocType(); }
+MemoryType Allocator::GetMemoryType() const { return buffer_.GetMemoryType(); }
 bool Allocator::IsUndefined() const { return !(*this); }
 
 Buffer Allocator::NewBuffer(UnsignedInt64 bytes) {
@@ -116,7 +117,7 @@ Buffer Allocator::NewBuffer(UnsignedInt64 bytes) {
 
   offset_ += aligned_bytes;
 
-  return Buffer(new_data, bytes, buffer_.GetMallocType());
+  return Buffer(new_data, bytes, buffer_.GetMemoryType());
 }
 
 void Allocator::DeleteBuffer(Buffer& buffer) {
@@ -143,8 +144,8 @@ void Allocator::DeleteBuffer(Buffer& buffer) {
 }
 
 Allocator& Allocator::GetUndefined() {
-  static Allocator null_instance;
-  return null_instance;
+  static Allocator undefined_allocator;
+  return undefined_allocator;
 }
 
 }  // namespace startorch

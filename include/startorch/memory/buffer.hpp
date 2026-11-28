@@ -11,7 +11,7 @@ class Buffer {
   Buffer();
   Buffer(Buffer&& other) = default;
   Buffer(const Buffer& other) = default;
-  Buffer(Data data, UnsignedInt64 bytes, MallocType malloc_type);
+  Buffer(Data data, UnsignedInt64 bytes, MemoryType memory_type);
 
   ~Buffer() = default;
 
@@ -28,7 +28,7 @@ class Buffer {
   Data GetData();
   const Data GetData() const;
   UnsignedInt64 GetBytes() const;
-  MallocType GetMallocType() const;
+  MemoryType GetMemoryType() const;
 
   bool IsUndefined() const;
 
@@ -37,7 +37,7 @@ class Buffer {
  private:
   Data data_;
   UnsignedInt64 bytes_;
-  MallocType malloc_type_;
+  MemoryType memory_type_;
 };
 
 }  // namespace startorch
