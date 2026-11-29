@@ -9,16 +9,16 @@ Configures and builds the startorch project using CMake.
 
 Options:
   -o, --output DIR    Build directory (default: build)
-  -t, --test          Build tests
-  -e, --example       Build examples
   -s, --shared        Build shared libraries (default: static)
       --static        Build static libraries
+  -e, --example       Build examples
+  -t, --test          Build tests
       --cuda-toolkit  Enable CUDA toolkit
       --cxx-23        Enable C++23 support (default: C++17)
       --debug         Debug build (default: Release)
   -h, --help          Show this help
 
-Short flags can be combined: -tes
+Short flags can be combined: -set
 EOF
 }
 
@@ -82,16 +82,16 @@ parse_args() {
       shift
       ;;
 
-    -[tes]*)
+    -[set]*)
       flags="${1#-}"
 
       [[ "$flags" =~ ^[tes]+$ ]] || die "Unknown option: $1"
 
       for ((i = 0; i < ${#flags}; i++)); do
         case "${flags:i:1}" in
-        t) BUILD_TESTS="ON" ;;
-        e) BUILD_EXAMPLES="ON" ;;
         s) BUILD_SHARED_LIBS="ON" ;;
+        e) BUILD_EXAMPLES="ON" ;;
+        t) BUILD_TESTS="ON" ;;
         esac
       done
 
