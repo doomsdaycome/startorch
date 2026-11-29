@@ -9,13 +9,13 @@ namespace startorch {
 class Allocator {
  public:
   Allocator();
-  Allocator(Allocator&& other) noexcept = delete;
+  Allocator(Allocator&& other) = delete;
   Allocator(const Allocator& other) = delete;
   Allocator(UnsignedInt64 bytes, MemoryType memory_type);
 
   ~Allocator();
 
-  Allocator& operator=(Allocator&& other) noexcept = delete;
+  Allocator& operator=(Allocator&& other) = delete;
   Allocator& operator=(const Allocator& other) = delete;
 
   explicit operator bool() const;
