@@ -43,7 +43,7 @@
   MACRO(::startorch::ScalarType::kOptionCount, ::startorch::Undefined)
 #endif
 
-#if defined(__STDCPP_FLOAT16_T__)
+#if defined(__STDCPP_FLOAT16_T__) && defined(__STDCPP_FLOAT128_T__)
 #define STARTORCH_FORALL_CPP_TYPE_TO_SCALAR_TYPE(MACRO)                      \
   MACRO(::startorch::Undefined, ::startorch::ScalarType::kUndefined)         \
                                                                              \
