@@ -62,30 +62,28 @@ Allocator::Allocator(UnsignedInt64 bytes, MemoryType memory_type)
 }
 
 Allocator::~Allocator() {
-  if (buffer_.IsUndefined()) {
-    return;
-  }
+  if (!buffer_.IsUndefined()) {
+    Data data = buffer_.GetData();
 
-  Data data = buffer_.GetData();
-
-  switch (buffer_.GetMemoryType()) {
-    case MemoryType::kHost:
-      delete[] static_cast<UnsignedInt8*>(data);
-      break;
+    switch (buffer_.GetMemoryType()) {
+      case MemoryType::kHost:
+        delete[] static_cast<UnsignedInt8*>(data);
+        break;
 
 #if STARTORCH_ENABLE_CUDA_TOOLKIT
-    case MemoryType::kPinned:
-      cudaFreeHost(data);
-      break;
+      case MemoryType::kPinned:
+        cudaFreeHost(data);
+        break;
 
-    case MemoryType::kDevice:
-    case MemoryType::kUnified:
-      cudaFree(data);
-      break;
+      case MemoryType::kDevice:
+      case MemoryType::kUnified:
+        cudaFree(data);
+        break;
 #endif
 
-    default:
-      break;
+      default:
+        break;
+    }
   }
 }
 
