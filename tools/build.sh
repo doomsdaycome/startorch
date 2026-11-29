@@ -14,7 +14,7 @@ Options:
   -e, --example       Build examples
   -t, --test          Build tests
       --cuda-toolkit  Enable CUDA toolkit
-      --cxx-23        Enable C++23 support (default: C++17)
+      --cxx-23        Enable C++23 support (default: C++20)
       --debug         Debug build (default: Release)
   -h, --help          Show this help
 
