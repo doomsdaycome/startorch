@@ -47,6 +47,7 @@ void* Buffer::GetData() { return data_; }
 const Data Buffer::GetData() const { return data_; }
 std::uint64_t Buffer::GetBytes() const { return bytes_; }
 MemoryType Buffer::GetMemoryType() const { return memory_type_; }
+
 bool Buffer::IsUndefined() const { return !(*this); }
 
 Buffer& Buffer::GetUndefined() {

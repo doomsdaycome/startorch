@@ -98,6 +98,7 @@ const Buffer& Allocator::GetBuffer() const { return buffer_; }
 std::uint64_t Allocator::GetOffset() const { return offset_; }
 std::uint64_t Allocator::GetAlignedSize() const { return aligned_size_; }
 MemoryType Allocator::GetMemoryType() const { return buffer_.GetMemoryType(); }
+
 bool Allocator::IsUndefined() const { return !(*this); }
 
 Buffer Allocator::NewBuffer(UnsignedInt64 bytes) {
