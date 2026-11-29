@@ -1,3 +1,6 @@
+#ifndef STARTORCH_MEMORY_TEST_HPP_
+#define STARTORCH_MEMORY_TEST_HPP_
+
 #include <gtest/gtest.h>
 
 #include <array>
@@ -32,66 +35,66 @@ constexpr auto kMallocCases = [] {
 #endif
 }();
 
-constexpr UnsignedInt64 AlignUp(UnsignedInt64 size, UnsignedInt64 alignment) {
-  return (size + alignment - 1) / alignment * alignment;
+constexpr UnsignedInt64 AlignUp(UnsignedInt64 s0, UnsignedInt64 a0) {
+  return (s0 + a0 - 1) / a0 * a0;
 }
 
 // Buffer tests
 
 template <typename T>
 void TestBufferConstructor() {
-  T value{};
+  T v0{};
 
   Buffer b0;
   EXPECT_EQ(b0.GetData(), nullptr);
   EXPECT_EQ(b0.GetBytes(), 0);
   EXPECT_EQ(b0.GetMemoryType(), MemoryType::kUndefined);
 
-  for (const auto& test : kMallocCases) {
-    Buffer b(&value, SizeOfCPPType(T), test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b1(&v0, SizeOfCPPType(T), t0.type);
 
-    EXPECT_EQ(b.GetData(), &value);
-    EXPECT_EQ(b.GetBytes(), SizeOfCPPType(T));
-    EXPECT_EQ(b.GetMemoryType(), test.type);
+    EXPECT_EQ(b1.GetData(), &v0);
+    EXPECT_EQ(b1.GetBytes(), SizeOfCPPType(T));
+    EXPECT_EQ(b1.GetMemoryType(), t0.type);
 
-    Buffer b_null(nullptr, SizeOfCPPType(T), test.type);
-    EXPECT_EQ(b_null.GetData(), nullptr);
-    EXPECT_EQ(b_null.GetBytes(), 0);
-    EXPECT_EQ(b_null.GetMemoryType(), MemoryType::kUndefined);
+    Buffer b2(nullptr, SizeOfCPPType(T), t0.type);
+    EXPECT_EQ(b2.GetData(), nullptr);
+    EXPECT_EQ(b2.GetBytes(), 0);
+    EXPECT_EQ(b2.GetMemoryType(), MemoryType::kUndefined);
 
-    Buffer b_zero(&value, 0, test.type);
-    EXPECT_EQ(b_zero.GetData(), nullptr);
-    EXPECT_EQ(b_zero.GetBytes(), 0);
-    EXPECT_EQ(b_zero.GetMemoryType(), MemoryType::kUndefined);
+    Buffer b3(&v0, 0, t0.type);
+    EXPECT_EQ(b3.GetData(), nullptr);
+    EXPECT_EQ(b3.GetBytes(), 0);
+    EXPECT_EQ(b3.GetMemoryType(), MemoryType::kUndefined);
   }
 
-  Buffer b_undefined(&value, SizeOfCPPType(T), MemoryType::kUndefined);
-  Buffer b_invalid(&value, SizeOfCPPType(T), MemoryType::kOptionCount);
+  Buffer b4(&v0, SizeOfCPPType(T), MemoryType::kUndefined);
+  Buffer b5(&v0, SizeOfCPPType(T), MemoryType::kOptionCount);
 
-  EXPECT_TRUE(b_undefined.IsUndefined());
-  EXPECT_TRUE(b_invalid.IsUndefined());
+  EXPECT_TRUE(b4.IsUndefined());
+  EXPECT_TRUE(b5.IsUndefined());
 }
 
 template <typename T>
 void TestBufferOperatorBool() {
-  T value{};
+  T v0{};
 
   Buffer b0;
 
   EXPECT_FALSE(static_cast<bool>(b0));
   EXPECT_TRUE(!b0);
 
-  for (const auto& test : kMallocCases) {
-    Buffer b(&value, SizeOfCPPType(T), test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b1(&v0, SizeOfCPPType(T), t0.type);
 
-    EXPECT_TRUE(static_cast<bool>(b));
-    EXPECT_FALSE(!b);
+    EXPECT_TRUE(static_cast<bool>(b1));
+    EXPECT_FALSE(!b1);
 
-    Buffer b_null(nullptr, SizeOfCPPType(T), test.type);
-    Buffer b_zero(&value, 0, test.type);
+    Buffer b2(nullptr, SizeOfCPPType(T), t0.type);
+    Buffer b3(&v0, 0, t0.type);
 
-    EXPECT_FALSE(static_cast<bool>(b_null));
-    EXPECT_FALSE(static_cast<bool>(b_zero));
+    EXPECT_FALSE(static_cast<bool>(b2));
+    EXPECT_FALSE(static_cast<bool>(b3));
   }
 }
 
@@ -100,9 +103,9 @@ void TestBufferGetData() {
   T v0 = static_cast<T>(7);
   T v1 = static_cast<T>(9);
 
-  for (const auto& test : kMallocCases) {
-    Buffer b0(&v0, SizeOfCPPType(T), test.type);
-    const Buffer b1(&v1, SizeOfCPPType(T), test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b0(&v0, SizeOfCPPType(T), t0.type);
+    const Buffer b1(&v1, SizeOfCPPType(T), t0.type);
 
     EXPECT_EQ(*b0.GetData<T>(), v0);
     EXPECT_EQ(*b1.GetData<T>(), v1);
@@ -111,48 +114,48 @@ void TestBufferGetData() {
 
 template <typename T>
 void TestBufferGetBytes() {
-  T value{};
+  T v0{};
 
-  for (const auto& test : kMallocCases) {
-    Buffer b(&value, SizeOfCPPType(T), test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b0(&v0, SizeOfCPPType(T), t0.type);
 
-    EXPECT_EQ(b.GetBytes(), SizeOfCPPType(T));
+    EXPECT_EQ(b0.GetBytes(), SizeOfCPPType(T));
   }
 }
 
 template <typename T>
 void TestBufferGetMemoryType() {
-  T value{};
+  T v0{};
 
-  for (const auto& test : kMallocCases) {
-    Buffer b(&value, SizeOfCPPType(T), test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b0(&v0, SizeOfCPPType(T), t0.type);
 
-    EXPECT_EQ(b.GetMemoryType(), test.type);
+    EXPECT_EQ(b0.GetMemoryType(), t0.type);
   }
 }
 
 template <typename T>
 void TestBufferIsUndefined() {
-  T value{};
+  T v0{};
 
   Buffer b0;
   EXPECT_TRUE(b0.IsUndefined());
 
-  for (const auto& test : kMallocCases) {
-    Buffer b(&value, SizeOfCPPType(T), test.type);
-    Buffer b_null(nullptr, SizeOfCPPType(T), test.type);
-    Buffer b_zero(&value, 0, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Buffer b1(&v0, SizeOfCPPType(T), t0.type);
+    Buffer b2(nullptr, SizeOfCPPType(T), t0.type);
+    Buffer b3(&v0, 0, t0.type);
 
-    EXPECT_FALSE(b.IsUndefined());
-    EXPECT_TRUE(b_null.IsUndefined());
-    EXPECT_TRUE(b_zero.IsUndefined());
+    EXPECT_FALSE(b1.IsUndefined());
+    EXPECT_TRUE(b2.IsUndefined());
+    EXPECT_TRUE(b3.IsUndefined());
   }
 
-  Buffer b_undefined(&value, SizeOfCPPType(T), MemoryType::kUndefined);
-  Buffer b_invalid(&value, SizeOfCPPType(T), MemoryType::kOptionCount);
+  Buffer b4(&v0, SizeOfCPPType(T), MemoryType::kUndefined);
+  Buffer b5(&v0, SizeOfCPPType(T), MemoryType::kOptionCount);
 
-  EXPECT_TRUE(b_undefined.IsUndefined());
-  EXPECT_TRUE(b_invalid.IsUndefined());
+  EXPECT_TRUE(b4.IsUndefined());
+  EXPECT_TRUE(b5.IsUndefined());
 }
 
 // Allocator tests
@@ -165,23 +168,23 @@ void TestAllocatorConstructor() {
   EXPECT_EQ(a0.GetMemoryType(), MemoryType::kUndefined);
   EXPECT_TRUE(a0.IsUndefined());
 
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a1(1_MB, t0.type);
 
-    EXPECT_GT(a.GetAlignedSize(), 0);
-    EXPECT_EQ(a.GetMemoryType(), test.type);
-    EXPECT_FALSE(a.IsUndefined());
+    EXPECT_GT(a1.GetAlignedSize(), 0);
+    EXPECT_EQ(a1.GetMemoryType(), t0.type);
+    EXPECT_FALSE(a1.IsUndefined());
   }
 
-  Allocator a_zero(0_MB, MemoryType::kHost);
-  Allocator a_undefined(1_MB, MemoryType::kUndefined);
-  Allocator a_invalid(1_MB, MemoryType::kOptionCount);
+  Allocator a2(0_MB, MemoryType::kHost);
+  Allocator a3(1_MB, MemoryType::kUndefined);
+  Allocator a4(1_MB, MemoryType::kOptionCount);
 
-  EXPECT_EQ(a_zero.GetAlignedSize(), 0);
-  EXPECT_TRUE(a_zero.IsUndefined());
+  EXPECT_EQ(a2.GetAlignedSize(), 0);
+  EXPECT_TRUE(a2.IsUndefined());
 
-  EXPECT_EQ(a_undefined.GetMemoryType(), MemoryType::kUndefined);
-  EXPECT_EQ(a_invalid.GetMemoryType(), MemoryType::kUndefined);
+  EXPECT_EQ(a3.GetMemoryType(), MemoryType::kUndefined);
+  EXPECT_EQ(a4.GetMemoryType(), MemoryType::kUndefined);
 }
 
 template <typename T>
@@ -191,163 +194,162 @@ void TestAllocatorOperatorBool() {
   EXPECT_FALSE(static_cast<bool>(a0));
   EXPECT_TRUE(!a0);
 
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a1(1_MB, t0.type);
 
-    EXPECT_TRUE(static_cast<bool>(a));
-    EXPECT_FALSE(!a);
+    EXPECT_TRUE(static_cast<bool>(a1));
+    EXPECT_FALSE(!a1);
   }
 }
 
 template <typename T>
 void TestAllocatorGetBuffer() {
   Allocator a0;
-  Allocator a_invalid(1_MB, MemoryType::kOptionCount);
+  Allocator a1(1_MB, MemoryType::kOptionCount);
 
   EXPECT_TRUE(a0.GetBuffer().IsUndefined());
-  EXPECT_TRUE(a_invalid.GetBuffer().IsUndefined());
+  EXPECT_TRUE(a1.GetBuffer().IsUndefined());
 
   EXPECT_EQ(a0.GetBuffer().GetData(), nullptr);
-  EXPECT_EQ(a_invalid.GetBuffer().GetData(), nullptr);
+  EXPECT_EQ(a1.GetBuffer().GetData(), nullptr);
 
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
-    const Allocator a_const(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a2(1_MB, t0.type);
+    const Allocator a3(1_MB, t0.type);
 
-    EXPECT_NE(a.GetBuffer().GetData(), nullptr);
-    EXPECT_NE(a_const.GetBuffer().GetData(), nullptr);
+    EXPECT_NE(a2.GetBuffer().GetData(), nullptr);
+    EXPECT_NE(a3.GetBuffer().GetData(), nullptr);
 
-    EXPECT_EQ(a.GetBuffer().GetBytes(), 1_MB);
-    EXPECT_EQ(a_const.GetBuffer().GetBytes(), 1_MB);
+    EXPECT_EQ(a2.GetBuffer().GetBytes(), 1_MB);
+    EXPECT_EQ(a3.GetBuffer().GetBytes(), 1_MB);
 
-    EXPECT_EQ(a.GetBuffer().GetMemoryType(), test.type);
-    EXPECT_EQ(a_const.GetBuffer().GetMemoryType(), test.type);
+    EXPECT_EQ(a2.GetBuffer().GetMemoryType(), t0.type);
+    EXPECT_EQ(a3.GetBuffer().GetMemoryType(), t0.type);
   }
 }
 
 template <typename T>
 void TestAllocatorGetOffset() {
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a0(1_MB, t0.type);
 
-    EXPECT_EQ(a.GetOffset(), 0);
+    EXPECT_EQ(a0.GetOffset(), 0);
 
-    Buffer b = a.NewBuffer(1_KB);
+    Buffer b0 = a0.NewBuffer(1_KB);
 
-    EXPECT_NE(b.GetData(), nullptr);
-    EXPECT_EQ(b.GetBytes(), 1_KB);
-    EXPECT_EQ(a.GetOffset(), AlignUp(1_KB, test.alignment));
+    EXPECT_NE(b0.GetData(), nullptr);
+    EXPECT_EQ(b0.GetBytes(), 1_KB);
+    EXPECT_EQ(a0.GetOffset(), AlignUp(1_KB, t0.alignment));
   }
 }
 
 template <typename T>
 void TestAllocatorGetAlignedSize() {
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a0(1_MB, t0.type);
 
-    EXPECT_EQ(a.GetAlignedSize(), test.alignment);
+    EXPECT_EQ(a0.GetAlignedSize(), t0.alignment);
   }
 }
 
 template <typename T>
 void TestAllocatorGetMemoryType() {
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a0(1_MB, t0.type);
 
-    EXPECT_EQ(a.GetMemoryType(), test.type);
+    EXPECT_EQ(a0.GetMemoryType(), t0.type);
   }
 }
 
 template <typename T>
 void TestAllocatorIsUndefined() {
   Allocator a0;
-  Allocator a_zero(0_MB, MemoryType::kHost);
+  Allocator a1(0_MB, MemoryType::kHost);
 
   EXPECT_TRUE(a0.IsUndefined());
-  EXPECT_TRUE(a_zero.IsUndefined());
+  EXPECT_TRUE(a1.IsUndefined());
 
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a2(1_MB, t0.type);
 
-    EXPECT_FALSE(a.IsUndefined());
+    EXPECT_FALSE(a2.IsUndefined());
   }
 }
 
 template <typename T>
 void TestAllocatorNewBuffer() {
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a0(1_MB, t0.type);
 
-    const std::size_t alignment = test.alignment;
+    const UnsignedInt64 a1 = t0.alignment;
 
-    EXPECT_EQ(a.GetOffset(), 0);
+    EXPECT_EQ(a0.GetOffset(), 0);
 
-    Buffer b0 = a.NewBuffer(SizeOfCPPType(T));
+    Buffer b0 = a0.NewBuffer(SizeOfCPPType(T));
 
     EXPECT_NE(b0.GetData(), nullptr);
     EXPECT_EQ(b0.GetBytes(), SizeOfCPPType(T));
-    EXPECT_EQ(b0.GetMemoryType(), test.type);
-    EXPECT_EQ(a.GetOffset(), AlignUp(SizeOfCPPType(T), alignment));
+    EXPECT_EQ(b0.GetMemoryType(), t0.type);
+    EXPECT_EQ(a0.GetOffset(), AlignUp(SizeOfCPPType(T), a1));
 
-    Buffer b1 = a.NewBuffer(100);
+    Buffer b1 = a0.NewBuffer(100);
 
     EXPECT_NE(b1.GetData(), nullptr);
     EXPECT_EQ(b1.GetBytes(), 100);
-    EXPECT_EQ(b1.GetMemoryType(), test.type);
+    EXPECT_EQ(b1.GetMemoryType(), t0.type);
 
-    const std::size_t expected_offset =
-        AlignUp(SizeOfCPPType(T), alignment) + AlignUp(100, alignment);
+    const UnsignedInt64 a2 = AlignUp(SizeOfCPPType(T), a1) + AlignUp(100, a1);
 
-    EXPECT_EQ(a.GetOffset(), expected_offset);
+    EXPECT_EQ(a0.GetOffset(), a2);
 
-    Buffer b2 = a.NewBuffer(0);
+    Buffer b2 = a0.NewBuffer(0);
 
     EXPECT_TRUE(b2.IsUndefined());
-    EXPECT_EQ(a.GetOffset(), expected_offset);
+    EXPECT_EQ(a0.GetOffset(), a2);
   }
 }
 
 template <typename T>
 void TestAllocatorDeleteBuffer() {
-  for (const auto& test : kMallocCases) {
-    Allocator a(1_MB, test.type);
+  for (const auto& t0 : kMallocCases) {
+    Allocator a0(1_MB, t0.type);
 
-    const std::size_t alignment = test.alignment;
+    const UnsignedInt64 a1 = t0.alignment;
 
-    Buffer b0 = a.NewBuffer(SizeOfCPPType(T));
-    Buffer b1 = a.NewBuffer(100);
-    Buffer b2 = a.NewBuffer(50);
+    Buffer b0 = a0.NewBuffer(SizeOfCPPType(T));
+    Buffer b1 = a0.NewBuffer(100);
+    Buffer b2 = a0.NewBuffer(50);
 
-    const std::size_t size0 = AlignUp(SizeOfCPPType(T), alignment);
-    const std::size_t size1 = AlignUp(100, alignment);
-    const std::size_t size2 = AlignUp(50, alignment);
+    const UnsignedInt64 a2 = AlignUp(SizeOfCPPType(T), a1);
+    const UnsignedInt64 a3 = AlignUp(100, a1);
+    const UnsignedInt64 a4 = AlignUp(50, a1);
 
-    EXPECT_EQ(a.GetOffset(), size0 + size1 + size2);
+    EXPECT_EQ(a0.GetOffset(), a2 + a3 + a4);
 
     // Non-last allocation must not change the offset.
-    a.DeleteBuffer(b1);
-    EXPECT_EQ(a.GetOffset(), size0 + size1 + size2);
+    a0.DeleteBuffer(b1);
+    EXPECT_EQ(a0.GetOffset(), a2 + a3 + a4);
 
     // Last allocation can be released.
-    a.DeleteBuffer(b2);
-    EXPECT_EQ(a.GetOffset(), size0 + size1);
+    a0.DeleteBuffer(b2);
+    EXPECT_EQ(a0.GetOffset(), a2 + a3);
 
     // Release the previous allocation.
-    a.DeleteBuffer(b1);
-    EXPECT_EQ(a.GetOffset(), size0);
+    a0.DeleteBuffer(b1);
+    EXPECT_EQ(a0.GetOffset(), a2);
 
-    a.DeleteBuffer(b0);
-    EXPECT_EQ(a.GetOffset(), 0);
+    a0.DeleteBuffer(b0);
+    EXPECT_EQ(a0.GetOffset(), 0);
   }
 }
 
 template <typename T>
 void TestAllocatorGetUndefined() {
-  Allocator& a = Allocator::GetUndefined();
+  Allocator& a0 = Allocator::GetUndefined();
 
-  EXPECT_TRUE(a.IsUndefined());
-  EXPECT_EQ(a.GetAlignedSize(), 0);
-  EXPECT_EQ(a.GetMemoryType(), MemoryType::kUndefined);
+  EXPECT_TRUE(a0.IsUndefined());
+  EXPECT_EQ(a0.GetAlignedSize(), 0);
+  EXPECT_EQ(a0.GetMemoryType(), MemoryType::kUndefined);
 }
 
 }  // namespace
@@ -437,3 +439,5 @@ TEST(AllocatorTest, GetUndefinedTest) {
 }
 
 }  // namespace startorch
+
+#endif  // !STARTORCH_MEMORY_TEST_HPP_
