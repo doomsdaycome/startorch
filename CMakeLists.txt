@@ -46,6 +46,7 @@ target_sources(
         src/startorch/memory/allocator.cpp
         src/startorch/memory/buffer.cpp
         src/startorch/system/memory.cpp
+        src/startorch/system/device.cpp
 )
 
 target_include_directories(
