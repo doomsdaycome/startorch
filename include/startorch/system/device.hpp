@@ -12,8 +12,9 @@ class Device {
   Device();
   Device(Device&& other) noexcept = delete;
   Device(const Device& other) = delete;
-  Device(UnsignedInt64 index, UnsignedInt64 default_bytes,
+  Device(UnsignedInt64 index, UnsignedInt64 default_bytes
 #if STARTORCH_ENABLE_CUDA_TOOLKIT
+         ,
          UnsignedInt64 virtual_bytes
 #endif
          ,

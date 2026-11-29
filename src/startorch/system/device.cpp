@@ -10,8 +10,9 @@ namespace startorch {
 
 Device::Device() : index_(-1), memory_data_(nullptr) {}
 
-Device::Device(UnsignedInt64 index, UnsignedInt64 default_bytes,
+Device::Device(UnsignedInt64 index, UnsignedInt64 default_bytes
 #if STARTORCH_ENABLE_CUDA_TOOLKIT
+               ,
                UnsignedInt64 virtual_bytes
 #endif
                ,
